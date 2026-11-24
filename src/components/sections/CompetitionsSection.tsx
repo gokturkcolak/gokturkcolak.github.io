@@ -17,9 +17,27 @@ type Competition = {
   achievements: string[];
   github?: string;
   demo?: string;
+  post?: string;
 };
 
 const competitions: Competition[] = [
+  {
+    title: "EfxINNOs Türkiye Hackathon",
+    description: "Two-day hackathon on how Black Sea sectors (ports and maritime logistics, ship operations, coastal tourism, fisheries and aquaculture) could share one coastal monitoring system instead of each collecting its own data. I led the ports and maritime logistics track, looking at maintenance dredging as a costly, recurring decision.",
+    date: "2026-11-12",
+    type: "Hackathon",
+    placement: "International Finalist",
+    teamSize: 5,
+    technologies: ["Maritime Logistics", "Blue Economy", "Ports", "Cost-Benefit Analysis", "Data Integration", "Teamwork"],
+    achievements: [
+      "Selected for the international final in Varna, Bulgaria",
+      "Proposed using repeated bathymetric surveys and shared coastal data to show where port checks and dredging are actually needed, aiming for lower costs and less seabed damage",
+      "Grounded the proposal in existing research, including a 2024 TU Delft study with the Port of Rotterdam on predicting harbour sedimentation",
+      "Built short animated explainers for the team's ship-source pollution and fishing-ground monitoring scenarios",
+      "Presented to a jury of academics and maritime industry professionals",
+    ],
+    post: "https://lnkd.in/p/deDJKqAy",
+  },
   {
     title: "Manus AI Hackathon",
     description: "A one-day hackathon at DotsHub in Istanbul, organized by Istanbul Ignited by Slush'D, with 100 accepted participants. With M. Ferit Avcı, I built Localify. Brands post the same content in every country, and translating the caption isn't enough when the photo shows a place, a food or a sign that means nothing in that market. Localify finds those posts in a brand's Instagram account and adapts them for each market.",
@@ -91,7 +109,7 @@ export default function CompetitionsSection() {
               >
                 <Card className="overflow-hidden">
                   <CardHeader>
-                    <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
+                    <div className="min-w-0 flex flex-col sm:flex-row items-start justify-between gap-4">
                       <div className="flex items-center gap-3">
                         <div className="p-2.5 border rounded-full">
                           {(() => {
@@ -101,8 +119,8 @@ export default function CompetitionsSection() {
                         </div>
                         <div>
                           <CardTitle>{competition.title}</CardTitle>
-                          <div className="flex items-center gap-4 mt-2">
-                            <Badge variant="default">{competition.type}</Badge>
+                          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-2">
+                            <Badge variant="default" className="whitespace-normal">{competition.type}</Badge>
                             {competition.placement && (
                               <Badge variant="outline">
                                 {competition.placement}
@@ -133,7 +151,7 @@ export default function CompetitionsSection() {
                       <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
                         {competition.achievements.map((achievement, i) => (
                           <li key={i} className="flex items-center gap-2 text-sm">
-                            <div className="w-1.5 h-1.5 bg-primary rounded-full" />
+                            <div className="w-1.5 h-1.5 shrink-0 bg-primary rounded-full" />
                             {achievement}
                           </li>
                         ))}
@@ -151,7 +169,7 @@ export default function CompetitionsSection() {
                       </div>
                     </div>
 
-                    <div className="flex gap-3 pt-4">
+                    <div className="flex flex-wrap gap-3 pt-4">
                       {competition.github ? (
                         <Button variant="outline" size="sm" className="gap-2" asChild>
                           <a href={competition.github} target="_blank" rel="noopener noreferrer">
@@ -170,6 +188,14 @@ export default function CompetitionsSection() {
                           <a href={competition.demo} target="_blank" rel="noopener noreferrer">
                             <ExternalLink className="w-4 h-4" />
                             Live Replay
+                          </a>
+                        </Button>
+                      )}
+                      {competition.post && (
+                        <Button variant="outline" size="sm" className="gap-2" asChild>
+                          <a href={competition.post} target="_blank" rel="noopener noreferrer">
+                            <ExternalLink className="w-4 h-4" />
+                            LinkedIn Post
                           </a>
                         </Button>
                       )}
