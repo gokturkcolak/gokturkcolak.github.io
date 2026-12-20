@@ -4,56 +4,60 @@ import { motion } from "framer-motion";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Briefcase, Users, Calendar } from "lucide-react";
+import { SectionGlow } from "@/components/ui/section-glow";
 
 const workExperiences = [
   {
     title: "Undergraduate Research Assistant",
-    company: "Istanbul University Informatics Department",
-    location: "Beyazıt, Istanbul",
+    company: "Istanbul University Department of Informatics",
+    location: "Vezneciler, Istanbul",
     period: "November 2023 – June 2024",
     type: "Internship",
     icon: Briefcase,
-    description: "Collected and organized data and conducted basic research for the Informatics Department.",
     achievements: [
-      "Collected and organized various data sets",
-      "Used Microsoft Excel and Google Sheets for data management & collaboration",
-      "Supported department operations with data collection tasks",
-      "Gained experience in systematic data organization"
+      "Delivered a complete database of MIS department heads covering all 81 provinces as part of a 3-person team",
+      "Produced standardized research datasets by collecting, cleaning, and standardizing data in Excel and Google Sheets"
     ]
   }
 ];
 
 const studentActivities = [
   {
-    title: "Research Department Member",
+    title: "Researcher",
     company: "Istanbul University Young Investors Club (Genç Yatırımcılar Kulübü)",
-    location: "Beyazıt, Istanbul",
+    location: "Istanbul, TR",
     period: "October 2025 – Present",
     type: "Student Club",
     icon: Users,
-    description: "Conduct research and prepare draft analyses to support the Social Media Department’s insights and posts",
     achievements: [
+      "Work with the team to gather financial data and share market news",
+      "Take part in finance workshops and talks on markets and investing",
       "Stay updated on the latest trends in the crypto and stock markets"
     ]
   },
   {
     title: "Vice President",
     company: "Istanbul University Data Club",
-    location: "Beyazıt, Istanbul",
-    period: "Oct. 2023 – Oct. 2024",
+    location: "Istanbul, TR",
+    period: "October 2023 – October 2024",
     type: "Student Club",
     icon: Users,
-    description: "Organized institutional visits and managed corporate communications, including a visit to IBB Data Laboratory.",
     achievements: [
-      "Organized institutional visit to IBB Data Laboratory",
-      "Managed corporate communications",
-      "Volunteered at 22nd Academic Informatics Conference",
+      "Managed new member recruitment and onboarding",
+      "Organized a company visit to IBB Data Laboratory and handled communication with their team",
+      "Volunteered at the 22nd Academic Informatics Conference, assisting speakers and event operations",
       "Focused on technology and innovation trends"
     ]
   }
 ];
 
 const certifications = [
+  {
+    name: "AI Fluency: Framework and Foundations",
+    issuer: "Anthropic",
+    year: "2026",
+    category: "AI"
+  },
   {
     name: "Machine Learning for Time Series Data in Python",
     issuer: "DataCamp",
@@ -82,7 +86,8 @@ const certifications = [
 
 export default function ExperienceSection() {
   return (
-    <section id="experience" className="py-16 md:py-24 border-t">
+    <section id="experience" className="relative isolate overflow-hidden py-16 md:py-24 border-t">
+      <SectionGlow side="left" />
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -91,7 +96,7 @@ export default function ExperienceSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-heading-sm md:text-heading-lg mb-4">Experience & Teamwork</h2>
+          <h2 className="text-gradient pb-1 text-heading-sm md:text-heading mb-4">Experience & Teamwork</h2>
           <p className="text-body md:text-body-lg text-muted-foreground max-w-3xl mx-auto">
             Professional experience and student activities that shaped my analytical and organizational skills
           </p>
@@ -114,8 +119,8 @@ export default function ExperienceSection() {
                   <Card>
                     <CardHeader>
                       <div className="flex items-start gap-4">
-                        <div className="p-2.5 border rounded-full">
-                          <exp.icon className="w-5 h-5 text-primary" />
+                        <div className="p-2.5 icon-tile">
+                          <exp.icon className="w-5 h-5" />
                         </div>
                         <div className="flex-1">
                           <div className="flex flex-wrap items-center gap-2 mb-1">
@@ -136,7 +141,6 @@ export default function ExperienceSection() {
                       </div>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-muted-foreground mb-4">{exp.description}</p>
                       <div>
                         <h4 className="eyebrow mb-3">Key Achievements</h4>
                         <ul className="space-y-1">
@@ -168,8 +172,8 @@ export default function ExperienceSection() {
                   <Card>
                     <CardHeader>
                       <div className="flex items-start gap-4">
-                        <div className="p-2.5 border rounded-full">
-                          <exp.icon className="w-5 h-5 text-primary" />
+                        <div className="p-2.5 icon-tile">
+                          <exp.icon className="w-5 h-5" />
                         </div>
                         <div className="flex-1">
                           <div className="flex flex-wrap items-center gap-2 mb-1">
@@ -190,7 +194,6 @@ export default function ExperienceSection() {
                       </div>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-muted-foreground mb-4">{exp.description}</p>
                       <div>
                         <h4 className="eyebrow mb-3">Key Achievements</h4>
                         <ul className="space-y-1">

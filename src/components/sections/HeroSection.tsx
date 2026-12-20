@@ -15,8 +15,23 @@ export default function HeroSection() {
           transition={{ duration: 0.8 }}
           className="space-y-6"
         >
+          <motion.div
+            className="flex justify-center"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            <span className="glass inline-flex items-center gap-2 rounded-pills border px-3 py-1 font-mono text-label text-muted-foreground">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-brand opacity-70 motion-safe:animate-ping" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
+              </span>
+              Open for internships and collaborations
+            </span>
+          </motion.div>
+
           <motion.h1
-            className="text-[52px] md:text-display"
+            className="text-gradient pb-2 text-[48px] leading-none tracking-[-0.022em] md:text-display"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -25,7 +40,7 @@ export default function HeroSection() {
           </motion.h1>
 
           <motion.p
-            className="eyebrow text-label md:text-body-lg max-w-3xl mx-auto"
+            className="eyebrow md:text-body-sm max-w-3xl mx-auto"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -84,8 +99,12 @@ export default function HeroSection() {
 
       {/* Background decoration */}
       <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
-        <div className="absolute -top-24 -right-24 w-[420px] h-[420px] rounded-full bg-gradient-to-br from-coral/80 to-sky-blue/80 blur-[75px] opacity-35 dark:opacity-25" />
-        <div className="absolute -bottom-32 -left-24 w-[460px] h-[460px] rounded-full bg-gradient-to-tr from-sky-blue/80 to-mint/80 blur-[75px] opacity-35 dark:opacity-25" />
+        {/* Glow: large blurred brand-colored blobs behind the name, drifting slowly */}
+        <div className="hidden dark:block absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2 w-[min(1100px,140vw)] h-[620px]">
+          <div className="absolute left-[8%] top-[10%] w-[55%] h-[70%] rounded-full bg-brand blur-[110px] opacity-45 dark:opacity-40 motion-safe:animate-drift" />
+          <div className="absolute right-[6%] top-[22%] w-[45%] h-[65%] rounded-full bg-brand-dark blur-[120px] opacity-30 dark:opacity-35 motion-safe:animate-drift-slow" />
+          <div className="absolute left-[30%] top-[38%] w-[38%] h-[50%] rounded-full bg-brand-light blur-[100px] opacity-25 dark:opacity-20 motion-safe:animate-drift" />
+        </div>
       </div>
     </section>
   );

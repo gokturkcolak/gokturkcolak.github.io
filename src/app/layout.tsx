@@ -1,4 +1,4 @@
-import { IBM_Plex_Mono, Noto_Sans_JP, Noto_Serif_JP } from 'next/font/google';
+import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/ui/theme-provider';
 import Navbar from '@/components/Navbar';
@@ -35,9 +35,8 @@ export const metadata: Metadata = {
   },
 };
 
-const notoSerif = Noto_Serif_JP({ subsets: ['latin', 'latin-ext'], weight: ['400', '600'], variable: '--font-noto-serif-jp' });
-const notoSans = Noto_Sans_JP({ subsets: ['latin', 'latin-ext'], weight: ['400', '500', '600'], variable: '--font-noto-sans-jp' });
-const plexMono = IBM_Plex_Mono({ subsets: ['latin', 'latin-ext'], weight: ['400', '500'], variable: '--font-plex-mono' });
+const geist = Geist({ subsets: ['latin', 'latin-ext'], variable: '--font-geist' });
+const geistMono = Geist_Mono({ subsets: ['latin', 'latin-ext'], variable: '--font-geist-mono' });
 
 export default function RootLayout({
   children,
@@ -45,12 +44,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${notoSerif.variable} ${notoSans.variable} ${plexMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <body className="antialiased">
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="dark"
           disableTransitionOnChange
         >
           <Navbar />

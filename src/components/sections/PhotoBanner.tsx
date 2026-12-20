@@ -37,7 +37,7 @@ export default function PhotoBanner() {
           {photos.map((photo, index) => (
             <figure
               key={photo.src}
-              className="relative shrink-0 w-[85%] md:w-[calc((100%-2rem)/3)] aspect-[4/3] snap-start overflow-hidden rounded-[24px] border"
+              className="relative shrink-0 w-[85%] md:w-[calc((100%-2rem)/3)] aspect-[4/3] snap-start overflow-hidden rounded-cards border"
             >
               <Image
                 src={photo.src}
@@ -48,7 +48,7 @@ export default function PhotoBanner() {
                 priority={index < 3}
               />
               {photo.caption && (
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-5 pt-10 pb-4 font-serif text-body-sm font-semibold text-white">
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-5 pt-10 pb-4 text-body-sm font-medium text-white">
                   {photo.caption}
                 </figcaption>
               )}

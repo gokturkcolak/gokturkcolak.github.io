@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Github, TrendingUp, BarChart3, Bitcoin, Landmark } from "lucide-react";
+import { SectionGlow } from "@/components/ui/section-glow";
 
 const projects = [
   {
@@ -67,7 +68,8 @@ const projects = [
 
 export default function ProjectsSection() {
   return (
-    <section id="projects" className="py-16 md:py-24 border-t">
+    <section id="projects" className="relative isolate overflow-hidden py-16 md:py-24 border-t">
+      <SectionGlow side="left" />
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -76,7 +78,7 @@ export default function ProjectsSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-heading-sm md:text-heading-lg mb-4">Featured Projects</h2>
+          <h2 className="text-gradient pb-1 text-heading-sm md:text-heading mb-4">Featured Projects</h2>
           <p className="text-body md:text-body-lg text-muted-foreground max-w-3xl mx-auto">
             A showcase of my work in quantitative finance, data analysis, and economic research
           </p>
@@ -95,8 +97,8 @@ export default function ProjectsSection() {
                 <CardHeader>
                   <div className="flex items-start justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="p-2.5 border rounded-full">
-                        <project.icon className="w-6 h-6 text-primary" />
+                      <div className="p-2.5 icon-tile">
+                        <project.icon className="w-6 h-6" />
                       </div>
                       <div>
                         <CardTitle>{project.title}</CardTitle>

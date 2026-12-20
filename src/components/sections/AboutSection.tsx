@@ -3,10 +3,12 @@
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { GraduationCap, MapPin, Calendar } from "lucide-react";
+import { SectionGlow } from "@/components/ui/section-glow";
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-16 md:py-24 border-t">
+    <section id="about" className="relative isolate overflow-hidden py-16 md:py-24 border-t">
+      <SectionGlow side="right" />
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -15,7 +17,7 @@ export default function AboutSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-heading-sm md:text-heading-lg mb-4">About Me</h2>
+          <h2 className="text-gradient pb-1 text-heading-sm md:text-heading mb-4">About Me</h2>
           <p className="text-body md:text-body-lg text-muted-foreground max-w-3xl mx-auto">
             Economics student who&apos;d rather run the numbers than just read about them.
           </p>
@@ -62,7 +64,7 @@ export default function AboutSection() {
             <Card>
               <CardContent className="p-6">
                 <div className="flex items-center gap-3 mb-4">
-                  <GraduationCap className="w-5 h-5 text-primary" />
+                  <GraduationCap className="w-5 h-5 text-brand" />
                   <h3 className="eyebrow">Education</h3>
                 </div>
                 <div className="space-y-4">
@@ -72,7 +74,7 @@ export default function AboutSection() {
                       <span className="eyebrow">Istanbul, TR</span>
                     </div>
                     <p className="text-sm text-muted-foreground">Economics (100% English)</p>
-                    <p className="text-xs text-muted-foreground">GPA: 3.70/4.0 • 4. Year</p>
+                    <p className="text-xs text-muted-foreground">GPA: 3.62/4.00 • Expected June 2027</p>
                   </div>
                   
                   <div className="pt-4 border-t border-border">
@@ -100,7 +102,7 @@ export default function AboutSection() {
             <Card>
               <CardContent className="p-6">
                 <div className="flex items-center gap-3 mb-3">
-                  <MapPin className="w-5 h-5 text-primary" />
+                  <MapPin className="w-5 h-5 text-brand" />
                   <h3 className="eyebrow">Location</h3>
                 </div>
                 <p className="font-medium">Istanbul, Turkey</p>
@@ -110,7 +112,7 @@ export default function AboutSection() {
             <Card>
               <CardContent className="p-6">
                 <div className="flex items-center gap-3 mb-3">
-                  <Calendar className="w-5 h-5 text-primary" />
+                  <Calendar className="w-5 h-5 text-brand" />
                   <h3 className="eyebrow">Availability</h3>
                 </div>
                 <p className="font-medium">Open for internships and collaborations</p>
