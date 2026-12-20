@@ -25,35 +25,35 @@ export function MobileNav() {
         <nav className="flex flex-col gap-4 pt-6">
           <Link 
             href="/" 
-            className="text-lg font-medium" 
+            className="text-body-lg font-medium" 
             onClick={() => setOpen(false)}
           >
             Home
           </Link>
           <Link 
             href="/projects" 
-            className="text-lg font-medium" 
+            className="text-body-lg font-medium" 
             onClick={() => setOpen(false)}
           >
             Projects
           </Link>
           <Link 
             href="/finance" 
-            className="text-lg font-medium" 
+            className="text-body-lg font-medium" 
             onClick={() => setOpen(false)}
           >
             Finance
           </Link>
           <Link 
             href="/blockchain" 
-            className="text-lg font-medium" 
+            className="text-body-lg font-medium" 
             onClick={() => setOpen(false)}
           >
             Blockchain
           </Link>
           <Link 
             href="/about" 
-            className="text-lg font-medium" 
+            className="text-body-lg font-medium" 
             onClick={() => setOpen(false)}
           >
             About

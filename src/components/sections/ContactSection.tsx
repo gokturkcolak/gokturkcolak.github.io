@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Mail, MapPin, Github, Download } from "lucide-react";
 import { Kaggle } from "@/components/icons/Kaggle";
+import { SectionGlow } from "@/components/ui/section-glow";
 
 const contactInfo = [
   {
@@ -35,7 +36,8 @@ const contactInfo = [
 
 export default function ContactSection() {
   return (
-    <section id="contact" className="py-16 md:py-24 border-t">
+    <section id="contact" className="relative isolate overflow-hidden py-16 md:py-24 border-t">
+      <SectionGlow side="center" />
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -44,7 +46,7 @@ export default function ContactSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-heading-sm md:text-heading-lg mb-4">Get In Touch</h2>
+          <h2 className="text-gradient pb-1 text-heading-sm md:text-heading mb-4">Get In Touch</h2>
           <p className="text-body md:text-body-lg text-muted-foreground max-w-3xl mx-auto">
             I&apos;m always open to discussing new opportunities, collaborations, or just having a conversation about economics and data science.
           </p>
@@ -72,14 +74,14 @@ export default function ContactSection() {
                     href={contact.href}
                     target={contact.href.startsWith('http') ? '_blank' : undefined}
                     rel={contact.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="flex items-center gap-3 p-3 rounded-2xl hover:bg-muted transition-colors group"
+                    className="flex items-center gap-3 p-3 rounded-buttons hover:bg-secondary transition-colors group"
                     initial={{ opacity: 0, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
                     viewport={{ once: true }}
                   >
-                    <div className="p-2.5 border rounded-full group-hover:border-foreground transition-colors">
-                      <contact.icon className="w-4 h-4 text-primary" />
+                    <div className="p-2.5 icon-tile group-hover:border-brand transition-colors">
+                      <contact.icon className="w-4 h-4" />
                     </div>
                     <div>
                       <p className="eyebrow mb-1">{contact.label}</p>

@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Trophy, Medal, Calendar, Users, Code, Github, ExternalLink } from "lucide-react";
+import { SectionGlow } from "@/components/ui/section-glow";
 
 type Competition = {
   title: string;
@@ -12,7 +13,7 @@ type Competition = {
   date: string;
   type: string;
   placement?: string;
-  teamSize: number;
+  teamSize?: number;
   technologies: string[];
   achievements: string[];
   github?: string;
@@ -22,9 +23,21 @@ type Competition = {
 
 const competitions: Competition[] = [
   {
+    title: "Cosmopol Hackathon",
+    description: "Built BitinceOkut, a command assistant that parses commands with rules first and falls back to an LLM agent (Manus API) only when the rules don't match, to keep costs low.",
+    date: "2026-12",
+    type: "Hackathon",
+    technologies: ["LLMs", "AI Agents", "NLP", "PostgreSQL", "Manus API"],
+    achievements: [
+      "Led the development of the hybrid command assistant",
+      "Defined requirements and tested the assistant and weekly scan summaries end-to-end, delivering a working demo within one day",
+      "Presented the product to the mentors",
+    ],
+  },
+  {
     title: "EfxINNOs Türkiye Hackathon",
     description: "Two-day hackathon on how Black Sea sectors (ports and maritime logistics, ship operations, coastal tourism, fisheries and aquaculture) could share one coastal monitoring system instead of each collecting its own data. I led the ports and maritime logistics track, looking at maintenance dredging as a costly, recurring decision.",
-    date: "2026-11-12",
+    date: "2026-11",
     type: "Hackathon",
     placement: "International Finalist",
     teamSize: 5,
@@ -39,9 +52,9 @@ const competitions: Competition[] = [
     post: "https://lnkd.in/p/deDJKqAy",
   },
   {
-    title: "Manus AI Hackathon",
+    title: "10X Your Brand Hackathon",
     description: "A one-day hackathon at DotsHub in Istanbul, organized by Istanbul Ignited by Slush'D, with 100 accepted participants. With M. Ferit Avcı, I built Localify. Brands post the same content in every country, and translating the caption isn't enough when the photo shows a place, a food or a sign that means nothing in that market. Localify finds those posts in a brand's Instagram account and adapts them for each market.",
-    date: "2026-10-12",
+    date: "2026-11",
     type: "Hackathon",
     teamSize: 2,
     technologies: ["Manus API", "fal", "Apify", "Prompt Engineering"],
@@ -58,7 +71,7 @@ const competitions: Competition[] = [
   {
     title: "BTK Academy Datathon 2025",
     description: "Participated in a 1-week data science competition focusing on predictive analytics and machine learning solutions.",
-    date: "2025-08-25",
+    date: "2025-08",
     type: "Datathon",
     placement: "Top 10%",
     teamSize: 1,
@@ -82,7 +95,8 @@ export default function CompetitionsSection() {
 
 
   return (
-    <section id="competitions" className="py-16 md:py-24 border-t">
+    <section id="competitions" className="relative isolate overflow-hidden py-16 md:py-24 border-t">
+      <SectionGlow side="right" />
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -91,7 +105,7 @@ export default function CompetitionsSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-heading-sm md:text-heading-lg mb-4">Hackathons & Datathons</h2>
+          <h2 className="text-gradient pb-1 text-heading-sm md:text-heading mb-4">Hackathons & Datathons</h2>
           <p className="text-body md:text-body-lg text-muted-foreground max-w-3xl mx-auto">
             Timed events I&apos;ve entered, alone and in teams.
           </p>
@@ -111,7 +125,7 @@ export default function CompetitionsSection() {
                   <CardHeader>
                     <div className="min-w-0 flex flex-col sm:flex-row items-start justify-between gap-4">
                       <div className="flex items-center gap-3">
-                        <div className="p-2.5 border rounded-full">
+                        <div className="p-2.5 icon-tile">
                           {(() => {
                             const IconComponent = getPlacementIcon(competition.placement);
                             return <IconComponent className="w-6 h-6" />;
@@ -132,12 +146,14 @@ export default function CompetitionsSection() {
                       <div className="sm:text-right text-body-sm text-muted-foreground">
                         <div className="flex items-center gap-1">
                           <Calendar className="w-4 h-4" />
-                          {new Date(competition.date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+                          {new Date(`${competition.date}-01T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", timeZone: "UTC" })}
                         </div>
-                        <div className="flex items-center gap-1 mt-1">
-                          <Users className="w-4 h-4" />
-                          {competition.teamSize === 1 ? "Individual" : `Team of ${competition.teamSize}`}
-                        </div>
+                        {competition.teamSize && (
+                          <div className="flex items-center gap-1 mt-1">
+                            <Users className="w-4 h-4" />
+                            {competition.teamSize === 1 ? "Individual" : `Team of ${competition.teamSize}`}
+                          </div>
+                        )}
                       </div>
                     </div>
                     <CardDescription className="text-base leading-relaxed mt-4">

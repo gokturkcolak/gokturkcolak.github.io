@@ -9,7 +9,6 @@ import { ThemeToggle } from "@/components/ui/theme-toggle";
 const navItems = [
   { name: "About", href: "#about" },
   { name: "Projects", href: "#projects" },
-  { name: "TidyTuesday", href: "#tidytuesday" },
   { name: "Competitions", href: "#competitions" },
   { name: "Experience", href: "#experience" },
   { name: "Skills", href: "#skills" },
@@ -38,15 +37,15 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? "bg-background/85 backdrop-blur-md border-b" : "bg-transparent"
+      className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? "glass border-b" : "bg-transparent"
         }`}
     >
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <button
             onClick={() => scrollToSection("#hero")}
-            className="font-serif text-label font-semibold hover:opacity-70 transition-opacity"
+            className="text-[16px] font-medium text-strong hover:opacity-70 transition-opacity"
           >
             Göktürk Çolak
           </button>
@@ -57,7 +56,7 @@ export default function Navbar() {
               <button
                 key={item.name}
                 onClick={() => scrollToSection(item.href)}
-                className="text-body-sm font-medium uppercase hover:text-muted-foreground transition-colors"
+                className="text-caption text-foreground hover:text-strong hover:underline underline-offset-4 transition-colors"
               >
                 {item.name}
               </button>
@@ -105,7 +104,7 @@ export default function Navbar() {
                 <button
                   key={item.name}
                   onClick={() => scrollToSection(item.href)}
-                  className="text-left text-body-sm font-medium uppercase hover:text-muted-foreground transition-colors"
+                  className="text-left text-body-sm text-foreground hover:text-strong transition-colors"
                 >
                   {item.name}
                 </button>
